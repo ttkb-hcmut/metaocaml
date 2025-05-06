@@ -1,0 +1,147 @@
+BER MetaOCaml toplevel, version N 153
+OCaml version 5.3.0
+Enter "#help;;" for help.
+
+#     #         val t : int code = .<let t_1 = 1 + 2 in 4 + t_1>. 
+# * *       val t : int code = .<let t_2 = 1 + 2 in 4 + t_2>. 
+# * *       val t : int code = .<let v_3 = 1 + 2 in 4 + v_3>. 
+# * *         val t : int code = .<let xbcx_4 = 1 + 2 in 4 + xbcx_4>. 
+#       val t : int code = .<4 + 3>. 
+# * *       val t : (int -> int) code = .<fun x_5 -> 4 + x_5>. 
+# * *       val t : (int -> int) code = .<fun x_6 -> let t_7 = x_6 + 1 in 4 + t_7>. 
+# * *         - : int code = .<1 + 2>. 
+#       - : (int -> int) code = .<fun x_8 -> x_8 + 2>. 
+# * *   #   val t : (int -> int) code = .<let t_10 = 1 + 2 in fun x_9 -> x_9 + t_10>. 
+# # * *   #     val t : (int -> int) code = .<fun x_11 -> x_11 + x_11>. 
+# * *   #     val t : (int -> int) code = .<
+  fun x_12 -> let t_14 = let _y_13 = 1 in x_12 in x_12 + t_14>. 
+# * * *       val t : (int -> int) code = .<
+  fun x_15 -> let t_16 () = x_15 in x_15 + (t_16 ())>. 
+# * * *   #     val t : (int -> int) code = .<
+  let t_19 x_18 = x_18 + 2 in fun x_17 -> x_17 + (t_19 x_17)>. 
+# * * *   #     val t : (int -> int) code = .<
+  fun x_20 -> let t_21 = x_20 + 1 in x_20 + t_21>. 
+# * * *   #     val t : (int -> int -> int) code = .<
+  let t_24 = 2 + 3 in fun x_22 y_23 -> (x_22 + y_23) + t_24>. 
+# * * *     #   val t : (int -> int -> int) code = .<fun x_25 y_26 -> (x_25 + y_26) + x_25>. 
+# * * *   #   val t : (int -> int -> int) code = .<fun x_27 y_28 -> (x_27 + y_28) + y_28>. 
+# # * * *   #   val t : (int -> int -> int) code = .<
+  fun x_29 y_30 -> let t_31 = x_29 + 1 in (x_29 + y_30) + t_31>. 
+# * * *   #   val t : (int -> int -> int) code = .<
+  fun x_32 -> let t_34 = x_32 + 1 in fun y_33 -> (x_32 + y_33) + t_34>. 
+# * * *   #   val t : (int -> int -> int) code = .<
+  fun x_35 y_36 -> let t_37 = y_36 + 1 in (x_35 + y_36) + t_37>. 
+# * * *   #   val t : (int -> int -> int) code = .<
+  fun x_38 y_39 -> let t_40 = (y_39 + 1) + x_38 in (x_38 + y_39) + t_40>. 
+# * * * * *   #         val t : (int -> int -> int) code = .<
+  fun x_41 y_42 -> let t_43 = (y_42 + 1) + x_41 in (x_41 + y_42) + t_43>. 
+#   #     val t : (int -> int -> int) code = .<
+  let t_46 = 1 + 2 in
+  fun x_44 y_45 -> let t_47 = y_45 + t_46 in (x_44 + y_45) + t_47>. 
+# * * * * * *   #     val t : (int -> int -> int) code = .<
+  fun x_48 y_49 ->
+    let t_50 = 1 + x_48 in let t_51 = y_49 + t_50 in (x_48 + y_49) + t_51>.
+  
+#   #     val t : (int -> int -> int) code = .<
+  fun x_52 ->
+    let t_54 = 1 + x_52 in
+    fun y_53 -> let t_55 = y_53 + t_54 in (x_52 + y_53) + t_55>.
+  
+# * * * * *   #       val t : (int -> int -> int) code = .<
+  fun x_56 y_57 ->
+    let t_58 = (1 + x_56) + y_57 in
+    let t_59 = y_57 + t_58 in (x_56 + y_57) + t_59>.
+  
+# * * * * *   #     val t : (int -> int -> int) code = .<
+  fun x_60 y_61 ->
+    let t_62 = (1 + x_60) + y_61 in
+    let t_63 = x_60 + t_62 in (x_60 + y_61) + t_63>.
+  
+# * * * * *   #     val t : (int -> int -> int) code = .<
+  fun x_64 y_65 ->
+    let t_66 = (1 + x_64) + 2 in let t_67 = 1 + t_66 in (x_64 + y_65) + t_67>.
+  
+# * * * * * *   #     val t : (int -> int -> int) code = .<
+  let t_70 = (1 + 3) + 2 in
+  let t_71 = 1 + t_70 in fun x_68 y_69 -> (x_68 + y_69) + t_71>. 
+# * * * *   #           val t : int code = .<let t_72 = 1 + 2 in t_72 + t_72>. 
+# * *   #           val t : int code = .<let t_73 = 1 + 2 in let t_74 = 1 + t_73 in t_73 + t_74>. 
+# * *   #             * * * *   val t : int code = .<
+  let t_75 = 1 + 2 in
+  let t_76 = 1 + t_75 in let t_77 = 1 + t_76 in (t_75 + t_77) + t_76>. 
+#             val t : (int -> int) code = .<
+  let t_79 = 1 + 2 in fun u_78 -> let t_80 = u_78 + t_79 in t_79 + t_80>. 
+# * * *   #             val t : (int -> int) code = .<
+  fun u_81 -> let t_82 = u_81 + 2 in let t_83 = 1 + t_82 in t_82 + t_83>. 
+# #               val t : (int -> int) code = .<
+  fun u_84 ->
+    let t_85 = u_84 + 2 in
+    let t_86 = 1 + t_85 in
+    let t_87 = 1 + t_86 in ((t_85 + t_87) + t_86) + t_87>.
+  
+# * * * * * * *   #                 module type DSL =
+  sig
+    val sqr : int code -> int code
+    val make_incr_fun : (int code -> int code) -> (int -> int) code
+  end
+#               module DSLExp :
+  (S : DSL) ->
+    sig
+      val exp1 : int code
+      val exp2 : (int -> int) code
+      val exp3 : (int -> int) code
+    end
+#           module DSL1 :
+  sig
+    val sqr : int code -> int code
+    val make_incr_fun : (int code -> int code) -> (int -> int) code
+  end
+#     - : int code * (int -> int) code * (int -> int) code =
+(.<(2 + 3) * (2 + 3)>. , .<fun x_88 -> x_88 + ((2 + 3) * (2 + 3))>. , .<
+ fun x_89 -> x_89 + ((x_89 + 3) * (x_89 + 3))>. )
+# * * * * *           #             module DSL2 :
+  sig
+    val make_incr_fun : (int code -> int code) -> (int -> int) code
+    val sqr : int code -> int code
+  end
+#     - : int code * (int -> int) code * (int -> int) code =
+(.<let t_92 = 2 + 3 in t_92 * t_92>. , .<
+ let t_94 = 2 + 3 in fun x_93 -> x_93 + (t_94 * t_94)>. , .<
+ fun x_95 -> let t_96 = x_95 + 3 in x_95 + (t_96 * t_96)>. )
+# * * * * *             #       * *                         val sum_up : (int array -> int) code = .<
+  let sum_104 = Stdlib.ref 0 in
+  fun x_102 ->
+    let t_103 = Stdlib.ref 0 in
+    while (! t_103) < (Stdlib.Array.length x_102) do
+      (sum_104 := ((! sum_104) + (Stdlib.Array.get x_102 (! t_103)));
+       Stdlib.incr t_103)
+      done;
+    ! sum_104>.
+  
+# * * * * * * * * *           #       #                             val sum_up : (int array -> int) code = .<
+  fun x_107 ->
+    let sum_110 = Stdlib.ref 0 in
+    let t_109 = Stdlib.ref 0 in
+    while (! t_109) < (Stdlib.Array.length x_107) do
+      (sum_110 := ((! sum_110) + (Stdlib.Array.get x_107 (! t_109)));
+       Stdlib.incr t_109)
+      done;
+    ! sum_110>.
+  
+#   * * * * * * * * * *         #     #     val t : (int -> int -> int) code = .<
+  fun x_113 -> let t_115 = x_113 + 1 in fun y_114 -> (x_113 + y_114) + t_115>.
+  
+# * * *   #         val t : (int -> int -> int) code = .<
+  fun x_116 -> fun y_117 -> let t_119 = x_116 + 1 in (x_116 + y_117) + t_119>.
+  
+# * * *   #         val t : (int -> int -> int) code = .<
+  fun x_120 -> let t_123 = x_120 + 1 in fun y_122 -> (x_120 + y_122) + t_123>.
+  
+# * * *   #           val t : (int -> int -> int) code = .<
+  fun x_124 -> fun y_126 -> let t_127 = y_126 + 1 in (x_124 + y_126) + t_127>.
+  
+# * * *   #   
+All done
+
+- : unit = ()
+# 

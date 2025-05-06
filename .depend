@@ -404,6 +404,7 @@ parsing/lexer.cmo : \
     parsing/location.cmi \
     utils/format_doc.cmi \
     parsing/docstrings.cmi \
+    utils/clflags.cmi \
     parsing/lexer.cmi
 parsing/lexer.cmx : \
     utils/warnings.cmx \
@@ -412,6 +413,7 @@ parsing/lexer.cmx : \
     parsing/location.cmx \
     utils/format_doc.cmx \
     parsing/docstrings.cmx \
+    utils/clflags.cmx \
     parsing/lexer.cmi
 parsing/lexer.cmi : \
     parsing/parser.cmi \
@@ -507,6 +509,7 @@ parsing/pprintast.cmo : \
     parsing/location.cmi \
     parsing/lexer.cmi \
     utils/format_doc.cmi \
+    utils/clflags.cmi \
     parsing/asttypes.cmi \
     parsing/pprintast.cmi
 parsing/pprintast.cmx : \
@@ -515,6 +518,7 @@ parsing/pprintast.cmx : \
     parsing/location.cmx \
     parsing/lexer.cmx \
     utils/format_doc.cmx \
+    utils/clflags.cmx \
     parsing/asttypes.cmx \
     parsing/pprintast.cmi
 parsing/pprintast.cmi : \
@@ -1567,6 +1571,60 @@ typing/tast_mapper.cmi : \
     parsing/location.cmi \
     typing/env.cmi \
     parsing/asttypes.cmi
+typing/trx.cmo : \
+    utils/warnings.cmi \
+    typing/types.cmi \
+    typing/typedtree.cmi \
+    otherlibs/str/str.cmi \
+    typing/printtyp.cmi \
+    typing/predef.cmi \
+    parsing/pprintast.cmi \
+    typing/path.cmi \
+    parsing/parsetree.cmi \
+    parsing/parse.cmi \
+    utils/misc.cmi \
+    parsing/longident.cmi \
+    parsing/location.cmi \
+    typing/ident.cmi \
+    utils/format_doc.cmi \
+    typing/env.cmi \
+    typing/ctype.cmi \
+    typing/btype.cmi \
+    parsing/asttypes.cmi \
+    parsing/ast_iterator.cmi \
+    parsing/ast_helper.cmi \
+    typing/trx.cmi
+typing/trx.cmx : \
+    utils/warnings.cmx \
+    typing/types.cmx \
+    typing/typedtree.cmx \
+    otherlibs/str/str.cmx \
+    typing/printtyp.cmx \
+    typing/predef.cmx \
+    parsing/pprintast.cmx \
+    typing/path.cmx \
+    parsing/parsetree.cmi \
+    parsing/parse.cmx \
+    utils/misc.cmx \
+    parsing/longident.cmx \
+    parsing/location.cmx \
+    typing/ident.cmx \
+    utils/format_doc.cmx \
+    typing/env.cmx \
+    typing/ctype.cmx \
+    typing/btype.cmx \
+    parsing/asttypes.cmx \
+    parsing/ast_iterator.cmx \
+    parsing/ast_helper.cmx \
+    typing/trx.cmi
+typing/trx.cmi : \
+    typing/types.cmi \
+    typing/typedtree.cmi \
+    parsing/parsetree.cmi \
+    parsing/longident.cmi \
+    parsing/location.cmi \
+    typing/env.cmi \
+    parsing/asttypes.cmi
 typing/type_immediacy.cmo : \
     parsing/builtin_attributes.cmi \
     typing/type_immediacy.cmi
@@ -1659,6 +1717,7 @@ typing/typecore.cmo : \
     typing/types.cmi \
     typing/typedtree.cmi \
     typing/typedecl.cmi \
+    typing/trx.cmi \
     typing/subst.cmi \
     typing/shape.cmi \
     typing/printtyp.cmi \
@@ -1696,6 +1755,7 @@ typing/typecore.cmx : \
     typing/types.cmx \
     typing/typedtree.cmx \
     typing/typedecl.cmx \
+    typing/trx.cmx \
     typing/subst.cmx \
     typing/shape.cmx \
     typing/printtyp.cmx \

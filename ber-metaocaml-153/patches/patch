@@ -1,0 +1,965 @@
+diff --git a/.depend b/.depend
+index ad3238204d..5f3ae9c2aa 100644
+--- a/.depend
++++ b/.depend
+@@ -404,6 +404,7 @@ parsing/lexer.cmo : \
+     parsing/location.cmi \
+     utils/format_doc.cmi \
+     parsing/docstrings.cmi \
++    utils/clflags.cmi \
+     parsing/lexer.cmi
+ parsing/lexer.cmx : \
+     utils/warnings.cmx \
+@@ -412,6 +413,7 @@ parsing/lexer.cmx : \
+     parsing/location.cmx \
+     utils/format_doc.cmx \
+     parsing/docstrings.cmx \
++    utils/clflags.cmx \
+     parsing/lexer.cmi
+ parsing/lexer.cmi : \
+     parsing/parser.cmi \
+@@ -507,6 +509,7 @@ parsing/pprintast.cmo : \
+     parsing/location.cmi \
+     parsing/lexer.cmi \
+     utils/format_doc.cmi \
++    utils/clflags.cmi \
+     parsing/asttypes.cmi \
+     parsing/pprintast.cmi
+ parsing/pprintast.cmx : \
+@@ -515,6 +518,7 @@ parsing/pprintast.cmx : \
+     parsing/location.cmx \
+     parsing/lexer.cmx \
+     utils/format_doc.cmx \
++    utils/clflags.cmx \
+     parsing/asttypes.cmx \
+     parsing/pprintast.cmi
+ parsing/pprintast.cmi : \
+@@ -1567,6 +1571,60 @@ typing/tast_mapper.cmi : \
+     parsing/location.cmi \
+     typing/env.cmi \
+     parsing/asttypes.cmi
++typing/trx.cmo : \
++    utils/warnings.cmi \
++    typing/types.cmi \
++    typing/typedtree.cmi \
++    otherlibs/str/str.cmi \
++    typing/printtyp.cmi \
++    typing/predef.cmi \
++    parsing/pprintast.cmi \
++    typing/path.cmi \
++    parsing/parsetree.cmi \
++    parsing/parse.cmi \
++    utils/misc.cmi \
++    parsing/longident.cmi \
++    parsing/location.cmi \
++    typing/ident.cmi \
++    utils/format_doc.cmi \
++    typing/env.cmi \
++    typing/ctype.cmi \
++    typing/btype.cmi \
++    parsing/asttypes.cmi \
++    parsing/ast_iterator.cmi \
++    parsing/ast_helper.cmi \
++    typing/trx.cmi
++typing/trx.cmx : \
++    utils/warnings.cmx \
++    typing/types.cmx \
++    typing/typedtree.cmx \
++    otherlibs/str/str.cmx \
++    typing/printtyp.cmx \
++    typing/predef.cmx \
++    parsing/pprintast.cmx \
++    typing/path.cmx \
++    parsing/parsetree.cmi \
++    parsing/parse.cmx \
++    utils/misc.cmx \
++    parsing/longident.cmx \
++    parsing/location.cmx \
++    typing/ident.cmx \
++    utils/format_doc.cmx \
++    typing/env.cmx \
++    typing/ctype.cmx \
++    typing/btype.cmx \
++    parsing/asttypes.cmx \
++    parsing/ast_iterator.cmx \
++    parsing/ast_helper.cmx \
++    typing/trx.cmi
++typing/trx.cmi : \
++    typing/types.cmi \
++    typing/typedtree.cmi \
++    parsing/parsetree.cmi \
++    parsing/longident.cmi \
++    parsing/location.cmi \
++    typing/env.cmi \
++    parsing/asttypes.cmi
+ typing/type_immediacy.cmo : \
+     parsing/builtin_attributes.cmi \
+     typing/type_immediacy.cmi
+@@ -1659,6 +1717,7 @@ typing/typecore.cmo : \
+     typing/types.cmi \
+     typing/typedtree.cmi \
+     typing/typedecl.cmi \
++    typing/trx.cmi \
+     typing/subst.cmi \
+     typing/shape.cmi \
+     typing/printtyp.cmi \
+@@ -1696,6 +1755,7 @@ typing/typecore.cmx : \
+     typing/types.cmx \
+     typing/typedtree.cmx \
+     typing/typedecl.cmx \
++    typing/trx.cmx \
+     typing/subst.cmx \
+     typing/shape.cmx \
+     typing/printtyp.cmx \
+@@ -9025,7 +9085,6 @@ ocamldoc/odoc_comments.cmo : \
+     ocamldoc/odoc_types.cmi \
+     ocamldoc/odoc_text.cmi \
+     ocamldoc/odoc_see_lexer.cmi \
+-    ocamldoc/odoc_parser.cmi \
+     ocamldoc/odoc_misc.cmi \
+     ocamldoc/odoc_messages.cmi \
+     ocamldoc/odoc_merge.cmi \
+@@ -9038,12 +9097,11 @@ ocamldoc/odoc_comments.cmx : \
+     otherlibs/str/str.cmx \
+     ocamldoc/odoc_types.cmx \
+     ocamldoc/odoc_text.cmx \
+-    ocamldoc/odoc_see_lexer.cmx \
+-    ocamldoc/odoc_parser.cmx \
++    ocamldoc/odoc_see_lexer.cmi \
+     ocamldoc/odoc_misc.cmx \
+     ocamldoc/odoc_messages.cmx \
+     ocamldoc/odoc_merge.cmx \
+-    ocamldoc/odoc_lexer.cmx \
++    ocamldoc/odoc_lexer.cmi \
+     ocamldoc/odoc_global.cmx \
+     ocamldoc/odoc_cross.cmx \
+     ocamldoc/odoc_comments_global.cmx \
+@@ -9354,24 +9412,7 @@ ocamldoc/odoc_latex_style.cmo : \
+ ocamldoc/odoc_latex_style.cmx : \
+     ocamldoc/odoc_latex_style.cmi
+ ocamldoc/odoc_latex_style.cmi :
+-ocamldoc/odoc_lexer.cmo : \
+-    otherlibs/str/str.cmi \
+-    ocamldoc/odoc_parser.cmi \
+-    ocamldoc/odoc_messages.cmi \
+-    ocamldoc/odoc_global.cmi \
+-    ocamldoc/odoc_comments_global.cmi \
+-    utils/misc.cmi \
+-    ocamldoc/odoc_lexer.cmi
+-ocamldoc/odoc_lexer.cmx : \
+-    otherlibs/str/str.cmx \
+-    ocamldoc/odoc_parser.cmx \
+-    ocamldoc/odoc_messages.cmx \
+-    ocamldoc/odoc_global.cmx \
+-    ocamldoc/odoc_comments_global.cmx \
+-    utils/misc.cmx \
+-    ocamldoc/odoc_lexer.cmi
+-ocamldoc/odoc_lexer.cmi : \
+-    ocamldoc/odoc_parser.cmi
++ocamldoc/odoc_lexer.cmi :
+ ocamldoc/odoc_man.cmo : \
+     otherlibs/str/str.cmi \
+     middle_end/flambda/parameter.cmi \
+@@ -9529,16 +9570,6 @@ ocamldoc/odoc_parameter.cmx : \
+ ocamldoc/odoc_parameter.cmi : \
+     typing/types.cmi \
+     ocamldoc/odoc_types.cmi
+-ocamldoc/odoc_parser.cmo : \
+-    ocamldoc/odoc_types.cmi \
+-    ocamldoc/odoc_comments_global.cmi \
+-    ocamldoc/odoc_parser.cmi
+-ocamldoc/odoc_parser.cmx : \
+-    ocamldoc/odoc_types.cmx \
+-    ocamldoc/odoc_comments_global.cmx \
+-    ocamldoc/odoc_parser.cmi
+-ocamldoc/odoc_parser.cmi : \
+-    ocamldoc/odoc_types.cmi
+ ocamldoc/odoc_print.cmo : \
+     typing/types.cmi \
+     typing/printtyp.cmi \
+@@ -9610,14 +9641,7 @@ ocamldoc/odoc_search.cmi : \
+     ocamldoc/odoc_extension.cmi \
+     ocamldoc/odoc_exception.cmi \
+     ocamldoc/odoc_class.cmi
+-ocamldoc/odoc_see_lexer.cmo : \
+-    ocamldoc/odoc_parser.cmi \
+-    ocamldoc/odoc_see_lexer.cmi
+-ocamldoc/odoc_see_lexer.cmx : \
+-    ocamldoc/odoc_parser.cmx \
+-    ocamldoc/odoc_see_lexer.cmi
+-ocamldoc/odoc_see_lexer.cmi : \
+-    ocamldoc/odoc_parser.cmi
++ocamldoc/odoc_see_lexer.cmi :
+ ocamldoc/odoc_sig.cmo : \
+     parsing/unit_info.cmi \
+     typing/types.cmi \
+@@ -9749,40 +9773,15 @@ ocamldoc/odoc_texi.cmi : \
+     ocamldoc/odoc_info.cmi
+ ocamldoc/odoc_text.cmo : \
+     ocamldoc/odoc_types.cmi \
+-    ocamldoc/odoc_text_parser.cmi \
+     ocamldoc/odoc_text_lexer.cmi \
+     ocamldoc/odoc_text.cmi
+ ocamldoc/odoc_text.cmx : \
+     ocamldoc/odoc_types.cmx \
+-    ocamldoc/odoc_text_parser.cmx \
+-    ocamldoc/odoc_text_lexer.cmx \
++    ocamldoc/odoc_text_lexer.cmi \
+     ocamldoc/odoc_text.cmi
+ ocamldoc/odoc_text.cmi : \
+     ocamldoc/odoc_types.cmi
+-ocamldoc/odoc_text_lexer.cmo : \
+-    otherlibs/str/str.cmi \
+-    ocamldoc/odoc_text_parser.cmi \
+-    ocamldoc/odoc_misc.cmi \
+-    ocamldoc/odoc_text_lexer.cmi
+-ocamldoc/odoc_text_lexer.cmx : \
+-    otherlibs/str/str.cmx \
+-    ocamldoc/odoc_text_parser.cmx \
+-    ocamldoc/odoc_misc.cmx \
+-    ocamldoc/odoc_text_lexer.cmi
+-ocamldoc/odoc_text_lexer.cmi : \
+-    ocamldoc/odoc_text_parser.cmi
+-ocamldoc/odoc_text_parser.cmo : \
+-    otherlibs/str/str.cmi \
+-    ocamldoc/odoc_types.cmi \
+-    ocamldoc/odoc_misc.cmi \
+-    ocamldoc/odoc_text_parser.cmi
+-ocamldoc/odoc_text_parser.cmx : \
+-    otherlibs/str/str.cmx \
+-    ocamldoc/odoc_types.cmx \
+-    ocamldoc/odoc_misc.cmx \
+-    ocamldoc/odoc_text_parser.cmi
+-ocamldoc/odoc_text_parser.cmi : \
+-    ocamldoc/odoc_types.cmi
++ocamldoc/odoc_text_lexer.cmi :
+ ocamldoc/odoc_to_text.cmo : \
+     otherlibs/str/str.cmi \
+     middle_end/flambda/parameter.cmi \
+@@ -9951,7 +9950,6 @@ ocamltest/main.cmo : \
+     ocamltest/variables.cmi \
+     otherlibs/unix/unix.cmi \
+     ocamltest/tsl_semantics.cmi \
+-    ocamltest/tsl_parser.cmi \
+     ocamltest/tsl_lexer.cmi \
+     ocamltest/tsl_ast.cmi \
+     ocamltest/translate.cmi \
+@@ -9970,8 +9968,7 @@ ocamltest/main.cmx : \
+     ocamltest/variables.cmx \
+     otherlibs/unix/unix.cmx \
+     ocamltest/tsl_semantics.cmx \
+-    ocamltest/tsl_parser.cmx \
+-    ocamltest/tsl_lexer.cmx \
++    ocamltest/tsl_lexer.cmi \
+     ocamltest/tsl_ast.cmx \
+     ocamltest/translate.cmx \
+     ocamltest/tests.cmx \
+@@ -9994,7 +9991,7 @@ ocamltest/modifier_parser.cmo : \
+     ocamltest/modifier_parser.cmi
+ ocamltest/modifier_parser.cmx : \
+     ocamltest/variables.cmx \
+-    ocamltest/tsl_lexer.cmx \
++    ocamltest/tsl_lexer.cmi \
+     ocamltest/ocamltest_stdlib.cmx \
+     ocamltest/environments.cmx \
+     ocamltest/modifier_parser.cmi
+@@ -10230,19 +10227,13 @@ ocamltest/ocamltest_stdlib.cmo : \
+     utils/misc.cmi \
+     ocamltest/ocamltest_stdlib.cmi
+ ocamltest/ocamltest_stdlib.cmx : \
+-    ocamltest/ocamltest_unix.cmx \
++    ocamltest/ocamltest_unix.cmi \
+     ocamltest/ocamltest_config.cmx \
+     utils/misc.cmx \
+     ocamltest/ocamltest_stdlib.cmi
+ ocamltest/ocamltest_stdlib.cmi : \
+     ocamltest/ocamltest_unix.cmi \
+     utils/misc.cmi
+-ocamltest/ocamltest_unix.cmo : \
+-    otherlibs/unix/unix.cmi \
+-    ocamltest/ocamltest_unix.cmi
+-ocamltest/ocamltest_unix.cmx : \
+-    otherlibs/unix/unix.cmx \
+-    ocamltest/ocamltest_unix.cmi
+ ocamltest/ocamltest_unix.cmi :
+ ocamltest/ocamltest_unix_dummy.cmo :
+ ocamltest/ocamltest_unix_dummy.cmx :
+@@ -10298,15 +10289,13 @@ ocamltest/tests.cmi : \
+     ocamltest/actions.cmi
+ ocamltest/translate.cmo : \
+     ocamltest/tsl_semantics.cmi \
+-    ocamltest/tsl_parser.cmi \
+     ocamltest/tsl_lexer.cmi \
+     ocamltest/tsl_ast.cmi \
+     parsing/location.cmi \
+     ocamltest/translate.cmi
+ ocamltest/translate.cmx : \
+     ocamltest/tsl_semantics.cmx \
+-    ocamltest/tsl_parser.cmx \
+-    ocamltest/tsl_lexer.cmx \
++    ocamltest/tsl_lexer.cmi \
+     ocamltest/tsl_ast.cmx \
+     parsing/location.cmx \
+     ocamltest/translate.cmi
+@@ -10319,24 +10308,7 @@ ocamltest/tsl_ast.cmx : \
+     ocamltest/tsl_ast.cmi
+ ocamltest/tsl_ast.cmi : \
+     parsing/location.cmi
+-ocamltest/tsl_lexer.cmo : \
+-    ocamltest/tsl_parser.cmi \
+-    ocamltest/tsl_lexer.cmi
+-ocamltest/tsl_lexer.cmx : \
+-    ocamltest/tsl_parser.cmx \
+-    ocamltest/tsl_lexer.cmi
+-ocamltest/tsl_lexer.cmi : \
+-    ocamltest/tsl_parser.cmi
+-ocamltest/tsl_parser.cmo : \
+-    ocamltest/tsl_ast.cmi \
+-    parsing/location.cmi \
+-    ocamltest/tsl_parser.cmi
+-ocamltest/tsl_parser.cmx : \
+-    ocamltest/tsl_ast.cmx \
+-    parsing/location.cmx \
+-    ocamltest/tsl_parser.cmi
+-ocamltest/tsl_parser.cmi : \
+-    ocamltest/tsl_ast.cmi
++ocamltest/tsl_lexer.cmi :
+ ocamltest/tsl_semantics.cmo : \
+     ocamltest/variables.cmi \
+     ocamltest/tsl_ast.cmi \
+@@ -10376,7 +10348,6 @@ testsuite/lib/testing.cmi :
+ testsuite/tools/codegen_main.cmo : \
+     utils/profile.cmi \
+     testsuite/tools/parsecmmaux.cmi \
+-    testsuite/tools/parsecmm.cmi \
+     testsuite/tools/lexcmm.cmi \
+     asmcomp/emitaux.cmi \
+     asmcomp/emit.cmi \
+@@ -10387,8 +10358,7 @@ testsuite/tools/codegen_main.cmo : \
+ testsuite/tools/codegen_main.cmx : \
+     utils/profile.cmx \
+     testsuite/tools/parsecmmaux.cmx \
+-    testsuite/tools/parsecmm.cmx \
+-    testsuite/tools/lexcmm.cmx \
++    testsuite/tools/lexcmm.cmi \
+     asmcomp/emitaux.cmx \
+     asmcomp/emit.cmx \
+     middle_end/compilenv.cmx \
+@@ -10434,46 +10404,7 @@ testsuite/tools/expect.cmx : \
+     testsuite/tools/expect.cmi
+ testsuite/tools/expect.cmi : \
+     parsing/location.cmi
+-testsuite/tools/lexcmm.cmo : \
+-    testsuite/tools/parsecmm.cmi \
+-    utils/misc.cmi \
+-    parsing/location.cmi \
+-    lambda/lambda.cmi \
+-    testsuite/tools/lexcmm.cmi
+-testsuite/tools/lexcmm.cmx : \
+-    testsuite/tools/parsecmm.cmx \
+-    utils/misc.cmx \
+-    parsing/location.cmx \
+-    lambda/lambda.cmx \
+-    testsuite/tools/lexcmm.cmi
+-testsuite/tools/lexcmm.cmi : \
+-    testsuite/tools/parsecmm.cmi
+-testsuite/tools/parsecmm.cmo : \
+-    testsuite/tools/parsecmmaux.cmi \
+-    utils/misc.cmi \
+-    parsing/location.cmi \
+-    lambda/lambda.cmi \
+-    lambda/debuginfo.cmi \
+-    utils/config.cmi \
+-    asmcomp/cmm.cmi \
+-    parsing/asttypes.cmi \
+-    asmcomp/arch.cmi \
+-    testsuite/tools/parsecmm.cmi
+-testsuite/tools/parsecmm.cmx : \
+-    testsuite/tools/parsecmmaux.cmx \
+-    utils/misc.cmx \
+-    parsing/location.cmx \
+-    lambda/lambda.cmx \
+-    lambda/debuginfo.cmx \
+-    utils/config.cmx \
+-    asmcomp/cmm.cmx \
+-    parsing/asttypes.cmx \
+-    asmcomp/arch.cmx \
+-    testsuite/tools/parsecmm.cmi
+-testsuite/tools/parsecmm.cmi : \
+-    parsing/location.cmi \
+-    lambda/lambda.cmi \
+-    asmcomp/cmm.cmi
++testsuite/tools/lexcmm.cmi :
+ testsuite/tools/parsecmmaux.cmo : \
+     parsing/location.cmi \
+     lambda/lambda.cmi \
+diff --git a/Makefile b/Makefile
+index f7fffdce4d..2785bea2c5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -27,6 +27,7 @@ include Makefile.best_binaries
+ .PHONY: defaultentry
+ defaultentry: $(DEFAULT_BUILD_TARGET)
+ 
++# NNN make all && (cd metalib && make clean all) && (make install; cd metalib && make install)
+ include stdlib/StdlibModules
+ 
+ CAMLC = $(BOOT_OCAMLC) $(BOOT_STDLIBFLAGS) -use-prims runtime/primitives
+@@ -109,6 +110,7 @@ parsing_SOURCES = $(addprefix parsing/, \
+   ast_invariants.mli ast_invariants.ml \
+   depend.mli depend.ml)
+ 
++#NNN trx.mli, trx.ml
+ typing_SOURCES = \
+   typing/annot.mli \
+   typing/value_rec_types.mli \
+@@ -161,6 +163,7 @@ typing_SOURCES = \
+   typing/typedecl_separability.mli typing/typedecl_separability.ml \
+   typing/typeopt.mli typing/typeopt.ml \
+   typing/typedecl.mli typing/typedecl.ml \
++  typing/trx.mli typing/trx.ml  \
+   typing/value_rec_check.mli typing/value_rec_check.ml \
+   typing/typecore.mli typing/typecore.ml \
+   typing/typeclass.mli typing/typeclass.ml \
+@@ -2741,6 +2744,14 @@ endif
+ 	$(INSTALL_DATA) \
+ 	   $(ocamlc_CMO_FILES) $(ocaml_CMO_FILES) \
+ 	   "$(INSTALL_COMPLIBDIR)"
++# NNN typing/trx.ml needs its own interface (since it looks up identifiers
++# in itself)
++# Although typing/trx.cmi is already copied, see above, it is copied
++# into $(INSTALL_COMPLIBDIR). We need trx.cmi in the standard .cmi search path.
++# We also copy .cmx file to avoid the warning about packing
++	$(INSTALL_DATA) typing/trx.cmi "$(INSTALL_LIBDIR)"
++# BTW, trx.cmo is part of ocamlcommon.cma
++# NNN end
+ 	$(INSTALL_PROG) $(expunge) "$(INSTALL_LIBDIR)"
+ # If installing over a previous OCaml version, ensure some modules are removed
+ # from the previous installation.
+@@ -2913,6 +2924,7 @@ endif
+           tools/profiling.cmx tools/profiling.$(O) \
+ 	  "$(INSTALL_LIBDIR_PROFILING)"
+ 
++# NNN install trx.cmx in the LIBDIR (not just COMPLIBDIR), where trx.cmi is
+ .PHONY: installoptopt
+ installoptopt:
+ 	$(INSTALL_PROG) ocamlc.opt$(EXE) "$(INSTALL_BINDIR)"
+@@ -2927,6 +2939,7 @@ ifeq "$(BOOTSTRAPPING_FLEXDLL)" "true"
+ 	cd "$(INSTALL_BINDIR)"; \
+ 	  $(LN) flexlink.opt$(EXE) flexlink$(EXE)
+ endif
++	$(INSTALL_DATA) typing/trx.cmx "$(INSTALL_LIBDIR)" # NNN
+ 	$(INSTALL_DATA) \
+ 	   utils/*.cmx parsing/*.cmx typing/*.cmx bytecomp/*.cmx \
+ 	   toplevel/*.cmx toplevel/native/*.cmx \
+diff --git a/parsing/lexer.mll b/parsing/lexer.mll
+index d4d069d0b7..243f4ac7f5 100644
+--- a/parsing/lexer.mll
++++ b/parsing/lexer.mll
+@@ -15,6 +15,43 @@
+ 
+ (* The lexer definition *)
+ 
++(* NNN
++   This lexer tries to automatically adapt to MetaOCaml source code.
++   MetaOCaml source is OCaml source with three extra tokens:
++   .<     METAOCAML_BRACKET_OPEN
++   >.     METAOCAML_BRACKET_CLOSE
++   .~     METAOCAML_ESCAPE
++
++   METAOCAML_BRACKET_OPEN and METAOCAML_ESCAPE are not valid syntax in
++   ordinary OCaml.  In particular, METAOCAML_ESCAPE has been
++   specifically reserved for MetaOCaml
++
++  The only problem is with METAOCAML_BRACKET_CLOSE or any other infix
++  operator that starts with >.  -- because they can appear both in
++  MetaOCaml and ordinary OCaml source, but with different meanings.
++  Especially problematic are things like >.>.  In MetaOCaml, it lexes
++  as two tokens METAOCAML_BRACKET_CLOSE METAOCAML_BRACKET_CLOSE But in
++  ordinary OCaml, it lexes as a single token INFIXOP0(">.>.")
++
++  Adaptation heuristic: in well-formed MetaOCaml code, there must
++  invariably be METAOCAML_BRACKET_OPEN before METAOCAML_BRACKET_CLOSE
++  (because they are paired delimiters in MetaOCaml). Therefore, once
++  we see METAOCAML_BRACKET_OPEN, we know we are parsing MetaOCaml and
++  interpret subsequent >. as METAOCAML_BRACKET_CLOSE.
++
++  It means that it is impossible to use infix operators starting with
++  >.  in MetaOCaml files (which seems reasonable and
++  expected). Actually, it is impossible to use such infix operator
++  *after* METAOCAML_BRACKET_OPEN has been seen. It is ok to use such
++  infix operator before the first occurrence of MetaOCaml brackets.
++
++  Following the discussion with the OCaml developers, it was decided to
++  also heed the flag metaocaml_mode. If it is unset, the MetaOCaml lexing
++  is disabled. The adpatation above is hence used only when
++  metaocaml_mode is set.
++
++ NNN end *)
++
+ {
+ open Lexing
+ open Misc
+@@ -445,6 +482,7 @@ let () =
+           None
+     )
+ 
++let metaocaml_lexing = ref false (* if we are lexing MetaOCaml code *) (* NNN *)
+ }
+ 
+ let newline = ('\013'* '\010')
+@@ -463,6 +501,8 @@ let delim_ext = (lowercase | uppercase | utf8)*
+ 
+ let symbolchar =
+   ['!' '$' '%' '&' '*' '+' '-' '.' '/' ':' '<' '=' '>' '?' '@' '^' '|' '~']
++let symbolcharnodot =                                                       (* NNN *)
++  ['!' '$' '%' '&' '*' '+' '-'     '/' ':' '<' '=' '>' '?' '@' '^' '|' '~'] (* NNN *)
+ let dotsymbolchar =
+   ['!' '$' '%' '&' '*' '+' '-' '/' ':' '=' '>' '?' '@' '^' '|']
+ let symbolchar_or_hash =
+@@ -512,9 +552,11 @@ rule token = parse
+       { UNDERSCORE }
+   | "~"
+       { TILDE }
+-  | ".~"
+-      { error lexbuf
+-          (Reserved_sequence (".~", Some "is reserved for use in MetaOCaml")) }
++  | ".<" { metaocaml_lexing := !Clflags.metaocaml_mode; METAOCAML_BRACKET_OPEN }     (* NNN *)
++  | ".~"                                                              (* NNN *)
++      { if !Clflags.metaocaml_mode then METAOCAML_ESCAPE
++        else error lexbuf
++         (Reserved_sequence (".~", Some "is reserved for use in MetaOCaml")) }
+   | "~" (identstart identchar * as name) ':'
+       { check_label_name lexbuf name;
+         LABEL name }
+@@ -704,8 +746,19 @@ rule token = parse
+             { PREFIXOP op }
+   | ['~' '?'] symbolchar_or_hash + as op
+             { PREFIXOP op }
++  (* NNN The complicated case of >. or infix operator that starts with >. *)
++  (* NNN First, narrow the following original rule to exclude leading ">"
++     The single ">" has already been covered, see GREATER earlier
+   | ['=' '<' '>' '|' '&' '$'] symbolchar * as op
+             { INFIXOP0 op }
++  *)
++  | ['=' '<' '|' '&' '$'] symbolchar * as op	(* NNN: non-controversial INFIXOP0 *)
++            { INFIXOP0 op }
++  | ['>'] symbolcharnodot symbolchar * as op    (* NNN exclude ">." case *)
++            { INFIXOP0 op }                     (* NNN *)
++  (* NNN remaining case is ">." followed possibly by zero or more symbolchar *)
++  | ">."    { if !metaocaml_lexing then METAOCAML_BRACKET_CLOSE else       (* NNN *)
++              INFIXOP0 (">." ^ symbolchars lexbuf) }          (* NNN *)
+   | ['@' '^'] symbolchar * as op
+             { INFIXOP1 op }
+   | ['+' '-'] symbolchar * as op
+@@ -725,6 +778,9 @@ rule token = parse
+   | (_ as illegal_char)
+       { error lexbuf (Illegal_character illegal_char) }
+ 
++and symbolchars = parse                 (* NNN for the sake of >. operators *)
++  | symbolchar * as op   { op }         (* NNN *)
++
+ and directive = parse
+   | ([' ' '\t']* (['0'-'9']+ as num) [' ' '\t']*
+         ("\"" ([^ '\010' '\013' '\"' ] * as name) "\"") as directive)
+@@ -1008,6 +1064,7 @@ and skip_hash_bang = parse
+     is_in_string := false;
+     comment_start_loc := [];
+     comment_list := [];
++    metaocaml_lexing := false;  (* NNN *)
+     match !preprocessor with
+     | None -> ()
+     | Some (init, _preprocess) -> init ()
+diff --git a/parsing/pprintast.ml b/parsing/pprintast.ml
+index 48d96c8f28..b8e8b9f9d7 100644
+--- a/parsing/pprintast.ml
++++ b/parsing/pprintast.ml
+@@ -67,6 +67,8 @@ let fixity_of_string  = function
+ let view_fixity_of_exp = function
+   | {pexp_desc = Pexp_ident {txt=Lident l;_}; pexp_attributes = []} ->
+       fixity_of_string l
++  | {pexp_desc = Pexp_ident {txt=Ldot (Lident "Stdlib",l);_};_} ->  (*NNN*)
++      fixity_of_string l                                            (*NNN*)
+   | _ -> `Normal
+ 
+ let is_infix  = function `Infix _ -> true | _  -> false
+@@ -140,6 +142,40 @@ let tyvar_of_name s =
+     "'" ^ s
+ 
+ module Doc = struct
++(* NNN
++   We recognize and handle special identifiers generated by the typechecker
++   itself, e.g., when it rewrites optional arguments with the default value
++   into regular optional argument. For example, search typing/typecore.ml
++   for "*opt*" and "*sth*" etc.
++   These generated identifier names are deliberately syntactically invalid,
++   so to make them distinct from any identifiers in the user program.
++   However, the goal of the present file is to try and produce the
++   valid OCaml code. So we have to avoid printing syntactically invalid
++   identifiers.
++*)
++(* Detect deliberately syntactically invalid identifiers, generated
++   by OCaml itself, and try to make them valid. Return the string 
++   that is a valid identifier.
++   It seems that strange identifiers follow the pattern: they start
++   with '*' followed by a letter
++*)
++let unstrange_ident : string -> string = function
++  | "" -> ""                            (* should we return something better?*)
++  | s when String.length s = 1 -> s
++  | s when not (s.[0] < 'A' && (s.[1] >= 'a' && s.[1] <= 'z')) -> s
++    (* a strange case *)
++  | s ->
++      let s' = String.map (fun c -> if c < '0' then 'x' else c) s in
++      (* If the last char of a strange id is a digit, it is likely
++         to be distinct enough (e.g., made distinct by MetaOCaml), so
++         we do not have to go out of our way to make it distinct
++       *)
++      let distinct_enough =
++        let lastc = s.[String.length s - 1] in 
++        lastc >= '0' && lastc <= '9'
++      in 
++      if distinct_enough then s' else s' ^ "dIsTiNcT"
++(* NNN end *)
+ (* Turn an arbitrary variable name into a valid OCaml identifier by adding \#
+    in case it is a keyword, or parenthesis when it is an infix or prefix
+    operator. *)
+@@ -153,7 +189,7 @@ module Doc = struct
+       else if not (needs_parens ~kind txt) then "%s"
+       else if needs_spaces txt then "(@;%s@;)"
+       else "(%s)"
+-    in Format_doc.fprintf ppf format txt
++    in Format_doc.fprintf ppf format (unstrange_ident txt) (* NNN *)
+ 
+   let protect_longident ~kind ppf print_longident longprefix txt =
+     if not (needs_parens ~kind txt) then
+@@ -165,8 +201,14 @@ module Doc = struct
+     else
+       Format_doc.fprintf ppf "%a.(%s)" print_longident longprefix txt
+ 
++ (* NNN *predef*.Some and *predef*.None are generated in typeclass.ml
++    when compiling default arguments *)
+   let rec any_longident ~kind f = function
+     | Lident s -> ident_of_name ~kind f s
++    | Ldot(Lident "*predef*","Some") ->                    (* NNN *)
++        any_longident ~kind f (Ldot(Lident "Option","Some")) (* NNN *)
++    | Ldot(Lident "*predef*","None") ->                    (* NNN *)
++        any_longident ~kind f (Ldot(Lident "Option","None")) (* NNN *)
+     | Ldot(y,s) ->
+         protect_longident ~kind f (any_longident ~kind:Other) y s
+     | Lapply (y,s) ->
+@@ -935,6 +977,23 @@ and expression ctxt f x =
+           (binding_op ctxt) let_
+           (list ~sep:"@," (binding_op ctxt)) ands
+           (expression ctxt) body
++    (* NNN begin *)
++    (* MetaOCaml extensions are printed in a special way *)
++    | Pexp_extension ({txt="metaocaml.bracket"},p) 
++     when !Clflags.metaocaml_mode ->
++        pp f "@[<hov2>.<@ %a @ >.@]" (payload ctxt) p
++    (* I wish there were a context: put in paren except when simple
++       (like identifier)
++    *)
++   | Pexp_extension 
++       ({txt="metaocaml.escape"},
++        PStr [{pstr_desc =Pstr_eval ({pexp_desc=Pexp_ident li},_)}])
++     when !Clflags.metaocaml_mode ->
++          pp f ".~%a" value_longident_loc li
++   | Pexp_extension ({txt="metaocaml.escape"},p)
++     when !Clflags.metaocaml_mode ->
++       pp f ".~%a" (paren true (payload ctxt)) p
++    (* NNN end *)
+     | Pexp_extension e -> extension ctxt f e
+     | Pexp_unreachable -> pp f "."
+     | _ -> expression1 ctxt f x
+diff --git a/typing/typecore.ml b/typing/typecore.ml
+index efa97077c3..53bb3c6d9d 100644
+--- a/typing/typecore.ml
++++ b/typing/typecore.ml
+@@ -239,6 +239,60 @@ let type_object =
+        Env.t -> Location.t -> Parsetree.class_structure ->
+          Typedtree.class_structure * string list)
+ 
++
++(* NNN: begin
++  The current stage level.
++  Type-checking the body of a bracket increases the level,
++  type-checking of an escape decreases.
++  Be sure to reset upon any exception;
++  alternatively; reset when beginning a new type-level
++  expression or binding
++  (whenever you do Typetexp.reset_type_variables();)
++
++ Check all instances of Env.add_value and Env.enter_value,
++ and Val_reg and val_attributes and Texp_ident, to make sure that
++ we record the stage of every identifier that is added to the
++ value env (unless the stage is 0).
++*)
++let global_stage : Trx.stage ref  = ref 0
++
++(* This function does not take the env argument. Normally env affects
++   the printing of paths (search for raise_wrong_stage_error
++   in this file and printtyp.ml).
++ The particular error message we emit here does not use paths.
++*)
++let raise_wrong_stage_error loc n m =
++  raise @@ Error_forward(match (n,m) with
++  | (1,0) -> Location.errorf ~loc 
++    "A variable that was bound within brackets is used outside brackets\n\
++for example: .<fun x -> .~(foo x)>.\n\
++Hint: enclose the variable in brackets,\nas in: .<fun x -> .~(foo .<x>.)>.;;"
++  | _ -> Location.errorf ~loc 
++   "Wrong level: variable bound at level %d and used at level %d" n m)
++
++let with_stage_up body =
++   let old_stage = !global_stage in
++   let () = incr global_stage in
++   try 
++    let r = body () in
++    global_stage := old_stage; r
++   with e ->
++   global_stage := old_stage; raise e
++
++let with_stage_down loc _env body =
++   let old_stage = !global_stage in
++   if !global_stage = 0 then
++     raise @@ Error_forward(Location.errorf ~loc 
++       "An escape may appear only within brackets");
++   decr global_stage;
++   try 
++    let r = body () in
++    global_stage := old_stage; r
++   with e ->
++   global_stage := old_stage; raise e
++(* NNN end *)
++
++
+ (*
+   Saving and outputting type information.
+   We keep these function names short, because they have to be
+@@ -392,7 +446,8 @@ let type_continuation_pat env expected_ty sp =
+       let id = Ident.create_local name.txt in
+       let desc =
+         { val_type = expected_ty; val_kind = Val_reg;
+-          Types.val_loc = loc; val_attributes = [];
++          Types.val_loc = loc; 
++          val_attributes = [Trx.attr_level !global_stage]; (* NNN *)
+           val_uid = Uid.mk ~current_unit:(Env.get_current_unit ()); }
+       in
+         Some (id, desc)
+@@ -2066,7 +2121,7 @@ let add_pattern_variables ?check ?check_as env pv =
+        let check = if pv_kind=As_var then check_as else check in
+        Env.add_value ?check pv_id
+          {val_type = pv_type; val_kind = Val_reg; Types.val_loc = pv_loc;
+-          val_attributes = pv_attributes;
++          val_attributes = Trx.attr_level !global_stage ::pv_attributes; (*NNN*)
+           val_uid = pv_uid;
+          } env
+     )
+@@ -2170,7 +2225,8 @@ let type_class_arg_pattern cl_num val_env met_env l spat =
+           Env.add_value pv_id
+             { val_type = pv_type
+             ; val_kind = Val_reg
+-            ; val_attributes = pv_attributes
++            ; val_attributes =                                 (* NNN *)
++              Trx.attr_level !global_stage :: pv_attributes    (* NNN *)
+             ; val_loc = pv_loc
+             ; val_uid
+             }
+@@ -2582,6 +2638,7 @@ let rec final_subexpression exp =
+ (* Generalization criterion for expressions *)
+ 
+ let rec is_nonexpansive exp =
++  List.memq Trx.attr_nonexpansive exp.exp_attributes ||   (* NNN *)
+   match exp.exp_desc with
+   | Texp_ident _
+   | Texp_constant _
+@@ -3331,6 +3388,7 @@ and type_expect_
+   match sexp.pexp_desc with
+   | Pexp_ident lid ->
+       let path, desc = type_ident env ~recarg lid in
++      let stage = Trx.get_level desc.Types.val_attributes in        (* NNN *)
+       let exp_desc =
+         match desc.val_kind with
+         | Val_ivar (_, cl_num) ->
+@@ -3348,7 +3406,10 @@ and type_expect_
+             in
+             Texp_ident(path, lid, desc)
+         | _ ->
+-            Texp_ident(path, lid, desc)
++            if stage > !global_stage then                         (* NNN *)
++              raise_wrong_stage_error loc stage !global_stage     (* NNN *)
++	    else                                                  (* NNN *)
++              Texp_ident(path, lid, desc)
+       in
+       rue {
+         exp_desc; exp_loc = loc; exp_extra = [];
+@@ -3945,7 +4006,7 @@ and type_expect_
+         | Ppat_var {txt} ->
+             Env.enter_value txt
+               {val_type = instance Predef.type_int;
+-               val_attributes = [];
++               val_attributes = [Trx.attr_level !global_stage]; (* NNN *)
+                val_kind = Val_reg;
+                val_loc = loc;
+                val_uid = Uid.mk ~current_unit:(Env.get_current_unit ());
+@@ -4381,6 +4442,102 @@ and type_expect_
+       | _ ->
+           raise (Error (loc, env, Invalid_extension_constructor_payload))
+       end
++
++  (* NNN MetaOcaml constructs *)
++  | Pexp_extension ({ txt = ("metaocaml.escape"); _ },
++                    PStr [{pstr_desc = Pstr_eval(sexp,_)}]) ->
++       (* NNN:  Typechecking escapes *)
++       (* If ~e is expected to have the type ty then
++          e is expected to have the type ty code
++       *)
++      with_stage_down loc env (fun () ->
++       let sexp_ty_expected = Trx.mk_type_code ty_expected in
++       let exp = type_expect env sexp (mk_expected sexp_ty_expected) in
++       let exp = if !global_stage = 0   (* after downing *) 
++                 then exp else 
++                 Trx.trx_translate_and_esc exp |> 
++                 Trx.note_nonexpansive (is_nonexpansive exp) in
++       re @@
++         Trx.texp_escape exp env (instance ty_expected))
++
++  | Pexp_extension ({ txt = ("metaocaml.bracket"); _ },
++                    PStr [{pstr_desc = Pstr_eval(sexp',_)}]) ->
++       (* Typechecking bracket *)
++       (* See translating.tex for explanation of the translation
++       *)
++       (* follow Pexp_array or Pexp_lazy as a template *)
++       (* Expected type: ty code where ty is the type
++          of the expression within brackets.
++        *)
++      (* We have to check if the expression non-expansive 
++         before the translation *)
++      let record exp nonexp =
++        re @@
++        if !global_stage = 0 then
++          let exp = Trx.trx_translate exp |> Trx.note_nonexpansive nonexp in
++          {exp with exp_type = instance ty_expected}
++        else
++          (* If we are to re-create the bracket, keep its attributes,
++             in particular, metaocaml attributes
++          *)
++          let exp = Trx.trx_translate_and_bra exp sexp.pexp_attributes |> 
++                    Trx.note_nonexpansive nonexp in
++          Trx.texp_escape exp env (instance ty_expected)
++      in begin
++      match sexp.pexp_attributes with
++      | [] ->                           (* pure bracket, with no attr *)
++        let ty = newgenvar() in     (* expected type for the sexp' within bra *)
++        with_explanation (fun () ->
++          unify_exp_types loc env (Trx.mk_type_code ty) ty_expected);
++        let exp =
++          with_stage_up (fun () -> type_expect env sexp' (mk_expected ty)) in
++        record exp (is_nonexpansive exp)
++
++          (* the programmer asserts that the bracketed expression is
++           a functional literal. Check it, and if so, give it a more
++           refined type: pat_code
++         *)
++      | [{attr_name= {txt="metaocaml.functionliteral"}}] ->
++        begin match sexp'.pexp_desc with
++        | Pexp_function _ -> ()
++        | _               -> 
++          raise @@ Error_forward(Location.errorf ~loc 
++          "The expression does not appear to be a functional literal as \
++          requested")
++        end;
++        let ty = newgenvar() in     (* expected type sexp' *)
++        with_explanation (fun () ->
++          unify_exp_types loc env (Trx.mk_type_pat_code ty) ty_expected);
++        let exp =
++        with_stage_up (fun () -> type_expect env sexp' (mk_expected ty)) in
++        (* Function literal is certainly a value and non-expansive *)
++        record exp true
++
++        (* the programmer asserts that the bracketed expression represents
++           a value in the generated code. When such an expression is
++           evaluated in the future, it has no side effects
++           (except for heap allocations).
++           Check this assertion, and if so, give it a more refined type: 
++           val_code
++         *)
++      | [{attr_name= {txt="metaocaml.value"}}] ->
++        let () = if not (Trx.is_value_exp 0 sexp') then 
++            raise @@ Error_forward(Location.errorf ~loc 
++            "The expression does not appear to be syntactically a value as \
++            requested") in
++        let ty = newgenvar() in     (* expected type for the bracketed sexp *)
++        with_explanation (fun () -> 
++          unify_exp_types loc env (Trx.mk_type_val_code ty) ty_expected);
++        let exp =
++           with_stage_up (fun () -> type_expect env sexp' (mk_expected ty)) in
++        (* Value is certainly non-expansive *)
++        record exp true
++     | _ ->
++            raise @@ Error_forward(Location.errorf ~loc 
++            "Invalid/unexpected attribute on a bracket")
++  end
++(* NNN end *)
++
+   | Pexp_extension ext ->
+       raise (Error_forward (Builtin_attributes.error_of_extension ext))
+ 
+@@ -5231,7 +5388,7 @@ and type_argument ?explanation ?recarg env sarg ty_expected' ty_expected =
+         let id = Ident.create_local name in
+         let desc =
+           { val_type = ty; val_kind = Val_reg;
+-            val_attributes = [];
++            val_attributes = [Trx.attr_level !global_stage]; (* NNN *)
+             val_loc = Location.none;
+             val_uid = Uid.mk ~current_unit:(Env.get_current_unit ());
+           }
+@@ -6375,6 +6532,7 @@ and type_send env loc explanation e met =
+ (* Typing of toplevel bindings *)
+ 
+ let type_binding env rec_flag spat_sexp_list =
++  global_stage := 0;			(* NNN *)
+   let (pat_exp_list, new_env) =
+     type_let
+       ~check:(fun s -> Warnings.Unused_value_declaration s)
+@@ -6385,6 +6543,7 @@ let type_binding env rec_flag spat_sexp_list =
+   (pat_exp_list, new_env)
+ 
+ let type_let existential_ctx env rec_flag spat_sexp_list =
++  global_stage := 0;			(* NNN *)
+   let (pat_exp_list, new_env) =
+     type_let existential_ctx env rec_flag spat_sexp_list Modules_rejected in
+   (pat_exp_list, new_env)
+@@ -6392,6 +6551,7 @@ let type_let existential_ctx env rec_flag spat_sexp_list =
+ (* Typing of toplevel expressions *)
+ 
+ let type_expression env sexp =
++  global_stage := 0;			(* NNN *)
+   let exp =
+     with_local_level_generalize begin fun () ->
+       Typetexp.TyVarEnv.reset();
+diff --git a/utils/clflags.ml b/utils/clflags.ml
+index be10f23522..dfb76e1cb3 100644
+--- a/utils/clflags.ml
++++ b/utils/clflags.ml
+@@ -103,6 +103,7 @@ and float_const_prop = ref true         (* -no-float-const-prop *)
+ and transparent_modules = ref false     (* -trans-mod *)
+ let unique_ids = ref true               (* -d(no-)unique-ds *)
+ let locations = ref true                (* -d(no-)locations *)
++let metaocaml_mode = ref true           (* NNN *)
+ let dump_source = ref false             (* -dsource *)
+ let dump_parsetree = ref false          (* -dparsetree *)
+ and dump_typedtree = ref false          (* -dtypedtree *)
+diff --git a/utils/clflags.mli b/utils/clflags.mli
+index 248a7d86e6..7ec249cf51 100644
+--- a/utils/clflags.mli
++++ b/utils/clflags.mli
+@@ -131,6 +131,7 @@ val float_const_prop : bool ref
+ val transparent_modules : bool ref
+ val unique_ids : bool ref
+ val locations : bool ref
++val metaocaml_mode : bool ref (* NNN *)
+ val dump_source : bool ref
+ val dump_parsetree : bool ref
+ val dump_typedtree : bool ref

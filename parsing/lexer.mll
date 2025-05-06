@@ -15,6 +15,43 @@
 
 (* The lexer definition *)
 
+(* NNN
+   This lexer tries to automatically adapt to MetaOCaml source code.
+   MetaOCaml source is OCaml source with three extra tokens:
+   .<     METAOCAML_BRACKET_OPEN
+   >.     METAOCAML_BRACKET_CLOSE
+   .~     METAOCAML_ESCAPE
+
+   METAOCAML_BRACKET_OPEN and METAOCAML_ESCAPE are not valid syntax in
+   ordinary OCaml.  In particular, METAOCAML_ESCAPE has been
+   specifically reserved for MetaOCaml
+
+  The only problem is with METAOCAML_BRACKET_CLOSE or any other infix
+  operator that starts with >.  -- because they can appear both in
+  MetaOCaml and ordinary OCaml source, but with different meanings.
+  Especially problematic are things like >.>.  In MetaOCaml, it lexes
+  as two tokens METAOCAML_BRACKET_CLOSE METAOCAML_BRACKET_CLOSE But in
+  ordinary OCaml, it lexes as a single token INFIXOP0(">.>.")
+
+  Adaptation heuristic: in well-formed MetaOCaml code, there must
+  invariably be METAOCAML_BRACKET_OPEN before METAOCAML_BRACKET_CLOSE
+  (because they are paired delimiters in MetaOCaml). Therefore, once
+  we see METAOCAML_BRACKET_OPEN, we know we are parsing MetaOCaml and
+  interpret subsequent >. as METAOCAML_BRACKET_CLOSE.
+
+  It means that it is impossible to use infix operators starting with
+  >.  in MetaOCaml files (which seems reasonable and
+  expected). Actually, it is impossible to use such infix operator
+  *after* METAOCAML_BRACKET_OPEN has been seen. It is ok to use such
+  infix operator before the first occurrence of MetaOCaml brackets.
+
+  Following the discussion with the OCaml developers, it was decided to
+  also heed the flag metaocaml_mode. If it is unset, the MetaOCaml lexing
+  is disabled. The adpatation above is hence used only when
+  metaocaml_mode is set.
+
+ NNN end *)
+
 {
 open Lexing
 open Misc
@@ -445,6 +482,7 @@ let () =
           None
     )
 
+let metaocaml_lexing = ref false (* if we are lexing MetaOCaml code *) (* NNN *)
 }
 
 let newline = ('\013'* '\010')
@@ -463,6 +501,8 @@ let delim_ext = (lowercase | uppercase | utf8)*
 
 let symbolchar =
   ['!' '$' '%' '&' '*' '+' '-' '.' '/' ':' '<' '=' '>' '?' '@' '^' '|' '~']
+let symbolcharnodot =                                                       (* NNN *)
+  ['!' '$' '%' '&' '*' '+' '-'     '/' ':' '<' '=' '>' '?' '@' '^' '|' '~'] (* NNN *)
 let dotsymbolchar =
   ['!' '$' '%' '&' '*' '+' '-' '/' ':' '=' '>' '?' '@' '^' '|']
 let symbolchar_or_hash =
@@ -512,9 +552,11 @@ rule token = parse
       { UNDERSCORE }
   | "~"
       { TILDE }
-  | ".~"
-      { error lexbuf
-          (Reserved_sequence (".~", Some "is reserved for use in MetaOCaml")) }
+  | ".<" { metaocaml_lexing := !Clflags.metaocaml_mode; METAOCAML_BRACKET_OPEN }     (* NNN *)
+  | ".~"                                                              (* NNN *)
+      { if !Clflags.metaocaml_mode then METAOCAML_ESCAPE
+        else error lexbuf
+         (Reserved_sequence (".~", Some "is reserved for use in MetaOCaml")) }
   | "~" (identstart identchar * as name) ':'
       { check_label_name lexbuf name;
         LABEL name }
@@ -704,8 +746,19 @@ rule token = parse
             { PREFIXOP op }
   | ['~' '?'] symbolchar_or_hash + as op
             { PREFIXOP op }
+  (* NNN The complicated case of >. or infix operator that starts with >. *)
+  (* NNN First, narrow the following original rule to exclude leading ">"
+     The single ">" has already been covered, see GREATER earlier
   | ['=' '<' '>' '|' '&' '$'] symbolchar * as op
             { INFIXOP0 op }
+  *)
+  | ['=' '<' '|' '&' '$'] symbolchar * as op	(* NNN: non-controversial INFIXOP0 *)
+            { INFIXOP0 op }
+  | ['>'] symbolcharnodot symbolchar * as op    (* NNN exclude ">." case *)
+            { INFIXOP0 op }                     (* NNN *)
+  (* NNN remaining case is ">." followed possibly by zero or more symbolchar *)
+  | ">."    { if !metaocaml_lexing then METAOCAML_BRACKET_CLOSE else       (* NNN *)
+              INFIXOP0 (">." ^ symbolchars lexbuf) }          (* NNN *)
   | ['@' '^'] symbolchar * as op
             { INFIXOP1 op }
   | ['+' '-'] symbolchar * as op
@@ -724,6 +777,9 @@ rule token = parse
   | eof { EOF }
   | (_ as illegal_char)
       { error lexbuf (Illegal_character illegal_char) }
+
+and symbolchars = parse                 (* NNN for the sake of >. operators *)
+  | symbolchar * as op   { op }         (* NNN *)
 
 and directive = parse
   | ([' ' '\t']* (['0'-'9']+ as num) [' ' '\t']*
@@ -1008,6 +1064,7 @@ and skip_hash_bang = parse
     is_in_string := false;
     comment_start_loc := [];
     comment_list := [];
+    metaocaml_lexing := false;  (* NNN *)
     match !preprocessor with
     | None -> ()
     | Some (init, _preprocess) -> init ()
