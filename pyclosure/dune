@@ -1,0 +1,3 @@
+(library
+ (name pyclosure)
+ (public_name pyclosure))
